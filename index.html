@@ -148,6 +148,25 @@
     max-width: 56ch; line-height:1.55;
   }
 
+  .how-it-works{
+    background: linear-gradient(135deg, var(--surface-2), var(--good-soft));
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--accent);
+    border-radius: 10px;
+    padding: 16px 18px;
+    display:grid;
+    grid-template-columns: minmax(180px, .95fr) repeat(3, 1fr);
+    gap:14px;
+    align-items:center;
+  }
+  .how-it-works h2{ font-size:1rem; margin-bottom:4px; }
+  .how-it-works p{ color:var(--ink-muted); font-size:.82rem; line-height:1.4; }
+  .quick-step{ display:flex; align-items:flex-start; gap:9px; }
+  .quick-step b{ width:25px; height:25px; flex:none; display:grid; place-items:center; border-radius:50%; background:var(--accent); color:var(--accent-ink); font-family:var(--font-mono); font-size:.75rem; }
+  .quick-step strong{ display:block; font-size:.78rem; margin:2px 0 3px; }
+  .quick-step span{ display:block; color:var(--ink-muted); font-size:.72rem; line-height:1.35; }
+  @media (max-width: 760px){ .how-it-works{ grid-template-columns:1fr; } }
+
   .layout{
     display:grid;
     grid-template-columns: minmax(0,1.65fr) minmax(300px,1fr);
@@ -162,7 +181,7 @@
   .card{
     background: var(--surface-2);
     border: 1px solid var(--border);
-    border-radius: 3px;
+    border-radius: 10px;
     padding: 20px;
     display:flex;
     flex-direction:column;
@@ -212,6 +231,7 @@
   .status-dot{ width:7px; height:7px; border-radius:50%; background: var(--ink-faint); flex:none; }
   .status-pill.is-solved{ background: var(--good-soft); border-color: var(--good); color: var(--good); }
   .status-pill.is-solved .status-dot{ background: var(--good); }
+  .progress-message{ font-size:.82rem; color:var(--ink-muted); line-height:1.45; }
 
   .btn-row{ display:flex; flex-wrap:wrap; gap:10px; }
   .btn{
@@ -252,6 +272,8 @@
   input[type=range]:focus-visible::-moz-range-thumb{ outline:2px solid var(--accent); outline-offset:2px; }
 
   .help-text{ font-size:.75rem; color: var(--ink-faint); line-height:1.5; }
+  .plain-language{ background:var(--surface-3); border-radius:6px; padding:10px 12px; }
+  .plain-language strong{ color:var(--ink); }
 
   @media (prefers-reduced-motion: reduce){
     *{ transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
@@ -263,14 +285,24 @@
 
   <header class="masthead">
     <p class="eyebrow">Genetic Algorithm · Maze Navigation</p>
-    <h1>Field Course</h1>
-    <p class="subhead">A field of blind routes mutates and competes, generation after generation, until one of them finds the way through.</p>
+    <h1>Maze Mates</h1>
+    <p class="subhead">Watch a cheerful team of tiny explorers learn a maze together. The routes that get closer to the flag inspire the next round.</p>
   </header>
+
+  <section class="how-it-works" aria-labelledby="how-title">
+    <div>
+      <h2 id="how-title">What am I looking at?</h2>
+      <p>It is evolution in fast-forward: the team keeps the better guesses and improves them round by round.</p>
+    </div>
+    <div class="quick-step"><b>1</b><div><strong>Start learning</strong><span>Let the explorers try routes.</span></div></div>
+    <div class="quick-step"><b>2</b><div><strong>Watch the pink trail</strong><span>It shows the current best guess.</span></div></div>
+    <div class="quick-step"><b>3</b><div><strong>Celebrate the flag</strong><span>Green means a route made it home.</span></div></div>
+  </section>
 
   <main class="layout">
     <section class="card" aria-labelledby="course-title">
       <div class="card-head">
-        <h2 id="course-title">Course</h2>
+        <h2 id="course-title">The maze</h2>
         <p class="card-meta" id="courseMeta">13 × 9 · 99 steps</p>
       </div>
       <div class="canvas-wrap">
@@ -286,39 +318,40 @@
 
     <div class="sidebar">
       <section class="card" aria-labelledby="perf-title">
-        <div class="card-head"><h2 id="perf-title">Performance</h2></div>
+        <div class="card-head"><h2 id="perf-title">How the team is doing</h2></div>
         <div class="stat-grid">
-          <div class="stat"><p class="stat-label">Generation</p><p class="stat-value" id="statGen">0</p></div>
-          <div class="stat"><p class="stat-label">Best</p><p class="stat-value accent" id="statBest">0%</p></div>
-          <div class="stat"><p class="stat-label">Average</p><p class="stat-value good" id="statAvg">0%</p></div>
-          <div class="stat"><p class="stat-label">Shortest solve</p><p class="stat-value" id="statShortest">—</p></div>
+          <div class="stat"><p class="stat-label">Rounds tried</p><p class="stat-value" id="statGen">0</p></div>
+          <div class="stat"><p class="stat-label">Closest explorer</p><p class="stat-value accent" id="statBest">0%</p></div>
+          <div class="stat"><p class="stat-label">Team average</p><p class="stat-value good" id="statAvg">0%</p></div>
+          <div class="stat"><p class="stat-label">Winning route</p><p class="stat-value" id="statShortest">—</p></div>
         </div>
-        <p class="status-pill" id="statusPill"><span class="status-dot"></span><span id="statusText">Field searching</span></p>
+        <p class="status-pill" id="statusPill"><span class="status-dot"></span><span id="statusText" aria-live="polite">Ready to explore</span></p>
+        <p class="progress-message" id="progressText">Press <strong>Start learning</strong> to begin the first round.</p>
       </section>
 
       <section class="card" aria-labelledby="chart-title">
-        <div class="card-head"><h2 id="chart-title">Fitness by generation</h2></div>
+        <div class="card-head"><h2 id="chart-title">Learning progress</h2></div>
         <div class="canvas-wrap">
           <canvas id="chartCanvas" width="560" height="200" role="img" aria-label="Line chart of best and average route progress across generations"></canvas>
         </div>
       </section>
 
       <section class="card" aria-labelledby="controls-title">
-        <div class="card-head"><h2 id="controls-title">Controls</h2></div>
+        <div class="card-head"><h2 id="controls-title">Play with the experiment</h2></div>
         <div class="btn-row">
           <button class="btn btn-primary" id="playBtn" type="button">
             <svg viewBox="0 0 16 16" width="14" height="14"><polygon points="4,2.5 13,8 4,13.5" fill="currentColor"/></svg>
-            <span id="playLabel">Run</span>
+            <span id="playLabel">Start learning</span>
           </button>
           <button class="btn" id="stepBtn" type="button">
             <svg viewBox="0 0 16 16" width="14" height="14"><polygon points="2,2.5 9,8 2,13.5" fill="currentColor"/><rect x="11" y="2.5" width="2.2" height="11" fill="currentColor"/></svg>
-            Step
+            Try one round
           </button>
           <button class="btn" id="newCourseBtn" type="button">
             <svg viewBox="0 0 16 16" width="14" height="14"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.4"/><polygon points="8,3 9.6,8 8,13 6.4,8" fill="currentColor"/></svg>
-            New Course
+            New maze
           </button>
-          <button class="btn" id="resetFieldBtn" type="button">Reset Field</button>
+          <button class="btn" id="resetFieldBtn" type="button">Start this maze over</button>
         </div>
         <div class="sliders">
           <div class="field">
@@ -334,7 +367,7 @@
             <input type="range" id="populationInput" min="50" max="500" step="10" value="200">
           </div>
         </div>
-        <p class="help-text">Selection keeps the fittest routes, crossover recombines two into one, mutation nudges a few steps at random.</p>
+        <p class="help-text plain-language"><strong>In plain English:</strong> routes that get closer to the finish have more “children”. Those children mix good moves and occasionally try a surprise move.</p>
       </section>
     </div>
   </main>
@@ -344,7 +377,20 @@
 (function(){
   "use strict";
 
-  var COLS = 13, ROWS = 9, CELL = 40, MARGIN = 26;
+  /*
+   * Experiment configuration is kept in one place so the maze can be tuned
+   * without having to hunt through the simulation or rendering code.
+   */
+  var EXPERIMENT = {
+    name: 'Maze Mates',
+    version: '1.1.0',
+    maze: { columns:13, rows:9, cellSize:40, margin:26, braidProbability:0.6 },
+    evolution: { populationSize:200, mutationRate:0.04, speed:12, tournament:5, elitism:3, crossoverRate:0.75 },
+    diagnostics: { genomeFingerprintLength:12, keepRecentSnapshots:120 }
+  };
+
+  var COLS = EXPERIMENT.maze.columns, ROWS = EXPERIMENT.maze.rows;
+  var CELL = EXPERIMENT.maze.cellSize, MARGIN = EXPERIMENT.maze.margin;
   var W = MARGIN*2 + COLS*CELL, H = MARGIN*2 + ROWS*CELL;
   var START = [0,0], GOAL = [COLS-1, ROWS-1];
   var CW = 560, CH = 200;
@@ -519,6 +565,7 @@
     statShortest: document.getElementById('statShortest'),
     statusPill: document.getElementById('statusPill'),
     statusText: document.getElementById('statusText'),
+    progressText: document.getElementById('progressText'),
     playBtn: document.getElementById('playBtn'),
     playLabel: document.getElementById('playLabel'),
     stepBtn: document.getElementById('stepBtn'),
@@ -542,8 +589,33 @@
     playing: false, hoverIndex: null,
     genomeLength: Math.round(COLS*ROWS*0.85),
     lastTick: 0, acc: 0,
-    params: { populationSize:200, mutationRate:0.04, speed:12, tournament:5, elitism:3, crossoverRate:0.75 }
+    params: Object.assign({}, EXPERIMENT.evolution),
+    diagnostics: null,
+    experimentLog: []
   };
+
+  /* Summaries are retained with each generation for debugging and extensions. */
+  function calculatePopulationDiagnostics(population){
+    var totalFitness = 0, totalProgress = 0, solved = 0, fingerprints = {};
+    for (var i=0;i<population.length;i++){
+      var explorer = population[i];
+      totalFitness += explorer.fitness;
+      totalProgress += Math.max(0, explorer.progress);
+      if (explorer.solvedAt !== -1) solved++;
+      var signature = explorer.genome.slice(0, EXPERIMENT.diagnostics.genomeFingerprintLength).join('');
+      fingerprints[signature] = true;
+    }
+    var averageFitness = totalFitness / population.length;
+    var variance = 0;
+    for (var j=0;j<population.length;j++) variance += Math.pow(population[j].fitness-averageFitness, 2);
+    return {
+      averageFitness: averageFitness,
+      averageProgress: totalProgress / population.length,
+      solvedCount: solved,
+      diversity: Object.keys(fingerprints).length / population.length,
+      fitnessDeviation: Math.sqrt(variance / population.length)
+    };
+  }
 
   function makeIndividual(genome){
     var r = simulate(genome, state.maze, START, state.distMap);
@@ -567,8 +639,16 @@
     }
     var avgProg = sumProg/state.population.length;
     var bestProg = Math.max(0, Math.min(100, best.progress));
-    var entry = { gen: state.generation, best: bestProg, avg: avgProg };
+    state.diagnostics = calculatePopulationDiagnostics(state.population);
+    var entry = {
+      gen: state.generation, best: bestProg, avg: avgProg,
+      diversity: state.diagnostics.diversity,
+      solvedCount: state.diagnostics.solvedCount,
+      fitnessDeviation: state.diagnostics.fitnessDeviation
+    };
     if (push) state.history.push(entry); else state.history[state.history.length-1]=entry;
+    if (push) state.experimentLog.push({ generation:state.generation, timestamp:Date.now(), diagnostics:state.diagnostics });
+    if (state.experimentLog.length > EXPERIMENT.diagnostics.keepRecentSnapshots) state.experimentLog.shift();
     if (!state.bestEver || best.fitness>state.bestEver.fitness) state.bestEver = best;
     if (best.solvedAt!==-1 && state.solvedGen===null) state.solvedGen = state.generation;
     return best;
@@ -576,7 +656,7 @@
 
   function newCourse(){
     state.maze = generateMaze(COLS, ROWS);
-    braid(state.maze, COLS, ROWS, 0.6);
+    braid(state.maze, COLS, ROWS, EXPERIMENT.maze.braidProbability);
     state.distMap = computeDistances(state.maze, COLS, ROWS, GOAL);
     state.maxDist = state.distMap[START[1]][START[0]] || 1;
     resetField();
@@ -590,6 +670,7 @@
     state.history = [];
     state.solvedGen = null;
     state.bestEver = null;
+    state.experimentLog = [];
     recordHistory(true);
     render();
   }
@@ -837,9 +918,15 @@
     if (state.solvedGen!==null){
       el.statusText.textContent = 'Solved · Gen '+state.solvedGen;
       el.statusPill.classList.add('is-solved');
+      el.statusText.textContent = 'Finish found!';
+      el.progressText.innerHTML = '<strong>Nice!</strong> An explorer reached the flag in round '+state.solvedGen+'. The green route is the quickest winner so far.';
     } else {
       el.statusText.textContent = 'Field searching';
       el.statusPill.classList.remove('is-solved');
+      el.statusText.textContent = state.playing ? 'Explorers are learning' : 'Ready to explore';
+      el.progressText.innerHTML = state.generation === 0
+        ? 'Press <strong>Start learning</strong> to send 200 explorers into the maze.'
+        : 'The best explorer is <strong>'+Math.round(last.best)+'% of the way</strong> to the flag. Better guesses shape the next round.';
     }
     el.statShortest.textContent = (state.bestEver && state.bestEver.solvedAt!==-1) ? (state.bestEver.solvedAt+' steps') : '—';
     el.courseMeta.textContent = COLS+' × '+ROWS+' · '+state.genomeLength+' steps';
@@ -848,7 +935,7 @@
   function render(){ drawMaze(); drawChart(); renderStats(); }
 
   function updatePlayButton(){
-    el.playLabel.textContent = state.playing ? 'Pause' : 'Run';
+    el.playLabel.textContent = state.playing ? 'Pause learning' : 'Start learning';
     el.playBtn.querySelector('svg').innerHTML = state.playing
       ? '<rect x="3.5" y="2.5" width="3" height="11" fill="currentColor"/><rect x="9.5" y="2.5" width="3" height="11" fill="currentColor"/>'
       : '<polygon points="4,2.5 13,8 4,13.5" fill="currentColor"/>';
@@ -859,6 +946,7 @@
     state.playing = !state.playing;
     state.lastTick = 0; state.acc = 0;
     updatePlayButton();
+    renderStats();
   });
   el.stepBtn.addEventListener('click', function(){
     if (!state.playing){ stepGeneration(); render(); }
