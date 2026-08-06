@@ -2,6 +2,10 @@
 
 Maze Mates is an interactive, browser-based demonstration of a genetic algorithm learning to solve a maze. Hundreds of tiny route guesses compete each round; the guesses that get closer to the finish influence the next generation.
 
+## Live demo
+
+Try it here: [Maze Mates](https://furyengi.is-a.dev/maze-genetic-algorithm/)
+
 ## Run it
 
 No installation is required. Open `index.html` directly in a browser, or serve the folder locally:
